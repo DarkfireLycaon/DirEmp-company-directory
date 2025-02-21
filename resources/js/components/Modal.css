@@ -1,0 +1,28 @@
+.modal_bg{
+    background-color: #0009;
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    left: 0;
+    top: 0;
+    z-index: 1;
+}
+.modal_content{
+    width: 500px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+.square-container {
+    max-width: 200px;
+    border-radius: 15px;
+  overflow: hidden;  /* Esto recorta cualquier contenido que se desborde */
+  text-overflow: ellipsis; 
+  padding: 10px;
+  }
+  textarea::placeholder {
+    color: #fff; /* Blanco */
+  }

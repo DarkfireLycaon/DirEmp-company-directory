@@ -1,0 +1,120 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Roboto:wght@300;400;700&family=Lora:wght@400;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body{
+    background-color: #f0f8ff;
+    font-family: 'Poppins', sans-serif; /* Fuente principal */
+}
+.swiper{
+  height: 200px;
+  margin: 0 auto;
+}
+.swiper-slide img {
+    border-radius: 12px; /* Bordes redondeados */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+  }
+ 
+  .swiper-slide:hover {
+    transform: scale(1.05); /* Aumenta ligeramente el tamaño */
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .swiper-slide img:hover {
+    transform: scale(1.1); /* Aumenta ligeramente el tamaño de la imagen */
+    transition: transform 0.3s ease-in-out;
+  }
+  .swiper-button-next, .swiper-button-prev {
+    color: #fff; /* Blanco */
+    background-color: rgba(0, 0, 0, 0.5); /* Fondo oscuro y semitransparente */
+    border-radius: 50%; /* Hacerlos redondeados */
+    padding: 10px;
+    z-index: 10; /* Asegura que los botones estén por encima del contenido */
+  }
+  
+  .swiper-button-next:hover, .swiper-button-prev:hover {
+    background-color: rgba(0, 0, 0, 0.7); /* Fondo más oscuro al pasar el mouse */
+  }
+  .swiper-pagination-bullet {
+    background-color: #007bff; /* Color de la paginación */
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+  
+  .swiper-pagination-bullet-active {
+    background-color: #f8f9fa; /* Color de la paginación activa */
+  }
+  
+  .swiper-pagination-bullet:hover {
+    background-color: #0056b3; /* Cambia al pasar el mouse */
+  }
+  .swiper-container {
+    background: linear-gradient(to bottom, #007bff, #6f42c1); /* Degradado de azul a morado */
+    padding: 50px 0; /* Espacio interno */
+    border-radius: 12px; /* Bordes redondeados */
+  }
+  .swiper-slide .text-center {
+    text-align: center;
+    padding: 15px;
+  }
+  
+  .swiper-slide h3 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    margin-top: 10px;
+  }
+  
+  .swiper-slide p {
+    font-size: 1rem;
+    color: #666;
+  }
+  .swiper-slide img {
+    opacity: 0.9;
+    transition: opacity 0.5s ease;
+    
+  }
+  
+  .swiper-slide:hover img {
+    opacity: 1;
+  }
+  .swiper-button-next, .swiper-button-prev {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.3);
+    color: white;
+    font-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s;
+  }
+  
+  .swiper-button-next:hover, .swiper-button-prev:hover {
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+  .swiper-container {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+    border-radius: 12px;
+  }
+  .empresa-nombre{
+    &:hover{
+      transform: scale(1.05); /* Aumenta ligeramente el tamaño */
+      transition: transform 0.3s ease-in-out;
+    }
+   
+  }
+  input, textarea{
+    width: 100%; /* Ocupa todo el ancho del form */
+    padding: 10px; /* Espaciado interno */
+    border: 1px solid #ccc; /* Borde gris */
+    background-color: transparent; /* Fondo transparente */
+    color: #333; /* Color del texto */
+    font-size: 16px; /* Tamaño de fuente */
+    border-radius: 5px; /* Bordes ligeramente redondeados */
+    outline: none; /* Quitar el borde azul al hacer clic */
+    transition: border-color 0.3s ease-in-out;
+  }
