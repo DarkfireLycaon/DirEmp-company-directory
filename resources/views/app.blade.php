@@ -11,7 +11,7 @@
   href="https://unpkg.com/swiper/swiper-bundle.min.css"
 />
     @viteReactRefresh
-    @vite('resources/js/app.jsx') 
+    @vite('resources/js/App.jsx') 
     
 </head>
 <body>

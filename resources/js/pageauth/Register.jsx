@@ -27,12 +27,9 @@ const Register = () => {
     }
 
   return (
-    <div className='container'>
-        <div className='row justify-content-center'>
-      <div className='col-sm-4'>
-       <div className='card mt-5 mb-5'>
-        <div className='card-body'>
-         <h1 className='text-center fw-bolder'>Register</h1>
+    <div className='de-auth-wrap'>
+       <div className='de-auth-card'>
+         <p className='de-eyebrow text-center'>DirEmp</p><h1 className='text-center fw-bolder mb-4'>Register</h1>
          <input type="text" className='form-control mt-3' placeholder='Nombre:'
            value={name} onChange={e=>setName(e.target.value)}required/>
             <input type="password" className='form-control mt-3' placeholder='Password:'
@@ -41,10 +38,7 @@ const Register = () => {
            value={email} onChange={e=>setEmail(e.target.value)}required/>
            <button onClick={submitRegistro} className='btn btn-primary w-100 mt-3'>SEND</button>
            <p className='text-center mt-3'><a href="#" className='small text-decoration-none '>Term and conditions</a></p>
-           </div>
-        </div>
        </div>
-      </div>
     </div>
   )
 }

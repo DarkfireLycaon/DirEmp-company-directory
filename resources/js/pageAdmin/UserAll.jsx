@@ -19,11 +19,11 @@ const UserAll = () => {
 };
 
   return (
-    <div className="container bg-light">
+    <div className="container py-4">
       <div className="row">
         <Sidebar />
         <div className="col-sm-9 mt-3 mb-3">
-          <div className="card">
+          <div className="card de-panel-card">
             <div className="card-body">
               <table className="table">
                 <thead>

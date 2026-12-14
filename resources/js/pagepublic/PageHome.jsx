@@ -68,72 +68,114 @@ const PageHome = () => {
 
   return (
     <>
-      <div className="container-fluid pb-5 pt-5 bg-secondary">
-        <h1 className="text-center fw-bolder text-white display-3">Company Directory</h1>
-      </div>
-      <h1 className='text-center fw-bolder display-4 pb-3 pt-3'>Our Most Popular Companies Here!</h1>
-
-      {/* Swiper SIEMPRE muestra las empresas más populares */}
-      <div className="swiper swiper-container">
-        <div className="swiper-wrapper">
-          {empresasPopulares.map((empresa) => (
-            <div className="swiper-slide" key={empresa.id}>
-              <div className="d-flex justify-content-center align-items-center">
-                <img
-                  src={`/img/empresa/${empresa.urlfoto || 'default-image.jpg'}`}
-                  onClick={(e) => showModal(e, empresa)}
-                  className="img-fluid rounded shadow-sm rounded-pill"
-                  style={{ maxHeight: '120px', width: 'auto' }}
-                />
-                <div className="ms-3">
-                  <h3>{empresa.nombre}</h3>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="swiper-button-next"></div>
-        <div className="swiper-button-prev"></div>
-        <div className="swiper-pagination"></div>
-      </div>
-
-      <div className="container pb-5 pt-5">
-        <div className='row justify-content-center mt-5 mb-5'>
-          <div className='col-sm-8'>
-            <div className="card mb-5">
-              <div className="card-body">
-                <p className='text-center m-5 fw-bolder fs-3'>Search</p>
-                <input
-                  type="search"
-                  placeholder='Write a Company'
-                  value={searchTerm}
-                  onChange={(e) => searchCompanies(e.target.value)}
-                  className='form-control rounded-pill'
-                />
-              </div>
-            </div>
-            <div className="card">
-              <div className="card-body">
-                {empresasFiltradas.length > 0 ? (
-                  empresasFiltradas.map((empresa) => (
-                    <div className='mt-3' key={empresa.id}>
-                      <div className="border-bottom">
-                        <h3 className='fw-bolder empresa-nombre'>
-                          <a href="#" onClick={(e) => showModal(e, empresa)} className=' text-decoration-none fs-2 text-primary'>{empresa.nombre}</a>
-                        </h3>
-                        <p>{empresa.descripcion}</p>
-                      </div>
-                    </div>
-                  ))
-                ) : (
-                  <p className="text-center text-muted">No companies found.</p>
-                )}
-                {modal && <Modal datamodal={datamodal} close={setModal} />}
-              </div>
-            </div>
+      <header className="de-hero">
+        <div className="container">
+          <span className="de-hero-badge">Company Directory</span>
+          <h1>Find the company you are looking for, <span className="de-hl">without the hassle</span>.</h1>
+          <p className="lead mt-3">Explore brands and businesses, check their details and contact them directly from their profile.</p>
+          <form className="de-search mt-4" onSubmit={(e) => e.preventDefault()} role="search">
+            <input
+              type="search"
+              placeholder="Search by company name…"
+              value={searchTerm}
+              onChange={(e) => searchCompanies(e.target.value)}
+              aria-label="Search company"
+            />
+            <button className="btn btn-primary" type="submit">Search</button>
+          </form>
+          <div className="de-hero-stats">
+            <div><b>{empresas.length}</b><span>companies listed</span></div>
+            <div><b>{empresasPopulares.length}</b><span>most visited</span></div>
           </div>
         </div>
-      </div>
+      </header>
+
+      <section className="de-section pb-0">
+        <div className="container">
+          <div className="de-section-head">
+            <div>
+              <p className="de-eyebrow">Trending</p>
+              <h2 className="mb-0">Our most popular companies</h2>
+            </div>
+            <p>Ranked by visits. Click a company to see its full profile and comments.</p>
+          </div>
+          {empresasPopulares.length > 0 ? (
+            <div className="swiper swiper-container">
+              <div className="swiper-wrapper">
+                {empresasPopulares.map((empresa) => (
+                  <div className="swiper-slide" key={empresa.id}>
+                    <article className="de-card de-popular" onClick={(e) => showModal(e, empresa)}>
+                      <div className="de-card-media">
+                        {empresa.urlfoto
+                          ? <img src={`/img/empresa/${empresa.urlfoto}`} alt={empresa.nombre} loading="lazy" />
+                          : <div className="de-card-fallback">{empresa.nombre?.slice(0, 2).toUpperCase()}</div>}
+                        <span className="de-card-visits">👁 {empresa.visitas ?? 0}</span>
+                      </div>
+                      <div className="de-card-body">
+                        <h3 className="de-card-title">{empresa.nombre}</h3>
+                        <p className="de-card-text">{empresa.descripcion}</p>
+                      </div>
+                    </article>
+                  </div>
+                ))}
+              </div>
+              <div className="swiper-button-next"></div>
+              <div className="swiper-button-prev"></div>
+              <div className="swiper-pagination"></div>
+            </div>
+          ) : (
+            <div className="row g-4">
+              {[1, 2, 3].map((n) => <div className="col-md-4" key={n}><div className="de-skeleton" /></div>)}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="de-section">
+        <div className="container">
+          <div className="de-section-head">
+            <div>
+              <p className="de-eyebrow">Directory</p>
+              <h2 className="mb-0">{searchTerm ? `Results for “${searchTerm}”` : 'All companies'}</h2>
+            </div>
+            <a className="btn btn-outline-primary" href="/categories">Browse categories</a>
+          </div>
+          {empresasFiltradas.length > 0 ? (
+            <div className="row g-4">
+              {empresasFiltradas.map((empresa) => (
+                <div className="col-sm-6 col-lg-4" key={empresa.id}>
+                  <article className="de-card">
+                    <div className="de-card-media">
+                      {empresa.urlfoto
+                        ? <img src={`/img/empresa/${empresa.urlfoto}`} alt={empresa.nombre} loading="lazy" />
+                        : <div className="de-card-fallback">{empresa.nombre?.slice(0, 2).toUpperCase()}</div>}
+                      <span className="de-card-visits">👁 {empresa.visitas ?? 0}</span>
+                    </div>
+                    <div className="de-card-body">
+                      <h3 className="de-card-title">
+                        <a href="#" onClick={(e) => showModal(e, empresa)}>{empresa.nombre}</a>
+                      </h3>
+                      <p className="de-card-text">{empresa.descripcion}</p>
+                      <div className="de-card-meta">
+                        {empresa.direccion && <span>📍 {empresa.direccion}</span>}
+                        <a href="#" onClick={(e) => showModal(e, empresa)}>View profile →</a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="de-empty">
+              <div className="de-empty-icon">🔍</div>
+              <h3>No companies found</h3>
+              <p className="mb-3">Try another name or explore the categories.</p>
+              <a className="btn btn-primary" href="/categories">View categories</a>
+            </div>
+          )}
+          {modal && <Modal datamodal={datamodal} close={setModal} />}
+        </div>
+      </section>
     </>
   );
 };

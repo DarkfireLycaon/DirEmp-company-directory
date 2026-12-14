@@ -37,12 +37,9 @@ const Login = () => {
        
         }
   return (
-    <div className='container'>
-        <div className='row justify-content-center'>
-      <div className='col-sm-4'>
-       <div className='card mt-5 mb-5'>
-        <div className='card-body'>
-         <h1 className='text-center fw-bolder'>Login</h1>
+    <div className='de-auth-wrap'>
+       <div className='de-auth-card'>
+         <p className='de-eyebrow text-center'>DirEmp</p><h1 className='text-center fw-bolder mb-4'>Login</h1>
          <input type="text" className='form-control mt-3' placeholder='Email:'
            value={email} onChange={e=>setEmail(e.target.value)}required/>
             <input type="password" className='form-control mt-3' placeholder='Password:'
@@ -53,10 +50,7 @@ const Login = () => {
 </p>
 <a href="/olvide" className="w-100 btn btn-primary mt-3">Forgot your password?</a>
 
-           </div>
-        </div>
        </div>
-      </div>
     </div>
   )
 }

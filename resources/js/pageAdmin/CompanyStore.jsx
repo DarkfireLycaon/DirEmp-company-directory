@@ -40,11 +40,11 @@ const CompanyStore = () => {
         setCategoria_id(v)
       }
   return (
-    <div className="container bg-light">
+    <div className="container py-4">
     <div className='row '>
     <Sidebar></Sidebar>
      <div className='col-sm-9 mt-3 mb-3' >
-       <div className="card">
+       <div className="card de-panel-card">
         <div className="card-body">
             <form action="" onSubmit={submitStore}>
             <div className="form-group row">

@@ -10,7 +10,7 @@ export default defineConfig({
         laravel({
             input: [
                 'resources/sass/app.scss',
-                'resources/js/app.jsx', // Asegúrate de que este archivo existe
+                'resources/js/App.jsx', // Asegúrate de que este archivo existe
             ],
             refresh: true,
         }),

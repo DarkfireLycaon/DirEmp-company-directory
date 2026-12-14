@@ -39,34 +39,52 @@ const Categoria = () => {
    setDatamodal(empresa);
   }
   return (
-    <div className='container pg-5 pt-5'>
-    <div className='row justify-content-center'>
-        <div className='col-sm-8'>
-        
-<h1 className='text-center fw-bolder mb-5 mt-5 fs-3'>Companies of {categoria.nombre}</h1>
-{empresas.length === 0 && <p className='text-center fw-bolder'>No results found</p>}
-          
-          {
-            empresas.map((empresa)=>{
-              return(
-                <div className=' card mt-3 mb-3' key={empresa.id}>
-                <div className="card-body">
-                  <h3 className='fw-bolder'>
-                    <a href="#" onClick={(e)=>showModal(e,empresa)} className='text-decoration-none'>{empresa.nombre}</a>
-                  </h3>
-                  
-                  <p>{empresa.descripcion}</p>
-                </div>
-                </div>
-              )
-            })
-          }
-                 { modal && <Modal datamodal={datamodal} close={setModal}/>}
-
+    <section className="de-section">
+      <div className="container">
+        <div className="de-section-head">
+          <div>
+            <p className="de-eyebrow">Category</p>
+            <h1 className="mb-0">Companies of {categoria.nombre}</h1>
           </div>
+          <a className="btn btn-outline-primary" href="/categories">← All categories</a>
+        </div>
+        {empresas.length === 0 ? (
+          <div className="de-empty">
+            <div className="de-empty-icon">🔍</div>
+            <h3>No results found</h3>
+            <p className="mb-3">There are no companies in this category yet.</p>
+            <a className="btn btn-primary" href="/categories">View categories</a>
           </div>
+        ) : (
+          <div className="row g-4">
+            {empresas.map((empresa) => (
+              <div className="col-sm-6 col-lg-4" key={empresa.id}>
+                <article className="de-card">
+                  <div className="de-card-media">
+                    {empresa.urlfoto
+                      ? <img src={`/img/empresa/${empresa.urlfoto}`} alt={empresa.nombre} loading="lazy" />
+                      : <div className="de-card-fallback">{empresa.nombre?.slice(0, 2).toUpperCase()}</div>}
+                    {categoria.nombre && <span className="de-card-cat">{categoria.nombre}</span>}
+                    <span className="de-card-visits">👁 {empresa.visitas ?? 0}</span>
+                  </div>
+                  <div className="de-card-body">
+                    <h3 className="de-card-title">
+                      <a href="#" onClick={(e) => showModal(e, empresa)}>{empresa.nombre}</a>
+                    </h3>
+                    <p className="de-card-text">{empresa.descripcion}</p>
+                    <div className="de-card-meta">
+                      {empresa.direccion && <span>📍 {empresa.direccion}</span>}
+                      <a href="#" onClick={(e) => showModal(e, empresa)}>View profile →</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            ))}
           </div>
-         
+        )}
+        {modal && <Modal datamodal={datamodal} close={setModal} />}
+      </div>
+    </section>
   )
 }
 

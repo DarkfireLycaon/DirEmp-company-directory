@@ -14,32 +14,50 @@ const Categorias = () => {
     
  
   return (
-    <div className='container pb-5 pt-5'>
-        <div className='row justify-content-center'>
-            <div className='col-sm-10'>
-<h1 className='text-center fw-bolder fs-1 text-primary'>Categories</h1>
-<div className="row mt-5">
-{categorias.map((categoria)=>{
-    return(
-        <div className="col-sm-4" key={categoria.id}>
-            <div className='card card h-100 d-flex flex-column'>
-            <div className="card-body ">
-                <img src={`/img/categoria/`+ categoria.urlfoto} className='mx-auto d-block rounded-pill img-fluid' alt="" />
-            </div>
-            
-            <div className="card-footer">
-            <a href={`/categories/${categoria.slug}`} className='btn btn-primary w-100'>{categoria.nombre}</a>
-            </div>
-            </div>
+    <section className="de-section">
+      <div className="container">
+        <div className="de-section-head">
+          <div>
+            <p className="de-eyebrow">Explore</p>
+            <h1 className="mb-0">Categories</h1>
+          </div>
+          <p>Pick a category to see the companies listed in it.</p>
         </div>
-    )
-})}
-</div>
+        {categorias.length > 0 ? (
+          <>
+            <div className="de-chips mb-4">
+              {categorias.map((categoria) => (
+                <a className="de-chip" href={`/categories/${categoria.slug}`} key={`chip-${categoria.id}`}>
+                  {categoria.urlfoto && <img src={`/img/categoria/${categoria.urlfoto}`} alt="" loading="lazy" />}
+                  {categoria.nombre}
+                </a>
+              ))}
             </div>
-
-        </div>
-      
-    </div>
+            <div className="row g-4">
+              {categorias.map((categoria) => (
+                <div className="col-sm-6 col-lg-4" key={categoria.id}>
+                  <a className="de-category-card" href={`/categories/${categoria.slug}`}>
+                    <div className="de-category-media">
+                      {categoria.urlfoto
+                        ? <img src={`/img/categoria/${categoria.urlfoto}`} alt={categoria.nombre} loading="lazy" />
+                        : <div className="de-card-fallback">{categoria.nombre?.slice(0, 2).toUpperCase()}</div>}
+                    </div>
+                    <div className="de-category-body">
+                      <h3>{categoria.nombre}</h3>
+                      <span className="btn btn-primary btn-sm">View →</span>
+                    </div>
+                  </a>
+                </div>
+              ))}
+            </div>
+          </>
+        ) : (
+          <div className="row g-4">
+            {[1, 2, 3].map((n) => <div className="col-md-4" key={n}><div className="de-skeleton" /></div>)}
+          </div>
+        )}
+      </div>
+    </section>
   )
 }
 

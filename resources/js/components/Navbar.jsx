@@ -19,18 +19,21 @@ const Navbar = () => {
             return (
                 <>
                     <li className="nav-item me-3">
-                        <a className="nav-link text-primary" href={`/${getRol()}`}>Manage | {user.name}</a>
+                        <a className="nav-link" href={`/${getRol()}`}>Manage | {user.name}</a>
                     </li>
                     <li className="nav-item me-3">
-                        <a className="nav-link text-primary" href="/" onClick={(e) => { e.preventDefault(); logoutUser(); }}>Logout</a>
+                        <a className="nav-link" href="/" onClick={(e) => { e.preventDefault(); logoutUser(); }}>Logout</a>
                     </li>
                 </>
             );
         } else {
             return (
                 <>
-                    <li className="nav-item me-3">
-                        <a className="nav-link text-primary" href="/login">Login</a>
+                    <li className="nav-item me-2">
+                        <a className="nav-link" href="/login">Login</a>
+                    </li>
+                    <li className="nav-item">
+                        <a className="btn btn-primary" href="/register">Register</a>
                     </li>
                 </>
             );
@@ -38,9 +41,9 @@ const Navbar = () => {
     };
 
     return (
-        <nav className="navbar navbar-expand-lg bg-white shadow-sm ">
+        <nav className="navbar navbar-expand-lg de-navbar sticky-top">
             <div className="container">
-                <a className="navbar-brand" href="/"><img src={`/img/diremp.png`} alt="Logo" className="w-50" /></a>
+                <a className="navbar-brand de-brand" href="/"><span className="de-brand-mark">D</span><span>Dir<em>Emp</em></span></a>
                 {/* Button for mobile view (Hamburger) */}
                 <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span className="navbar-toggler-icon"></span>
@@ -48,12 +51,12 @@ const Navbar = () => {
 
                 {/* Links and navigation */}
                 <div className="collapse navbar-collapse" id="navbarNav">
-                    <ul className="navbar-nav mx-auto ">
+                    <ul className="navbar-nav ms-auto align-items-lg-center">
                         <li className="nav-item active me-3">
-                            <a className="nav-link text-primary" href="/">Home</a>
+                            <a className="nav-link" href="/">Home</a>
                         </li>
                         <li className="nav-item me-3">
-                            <a className="nav-link text-primary" href="/categories">Categories</a>
+                            <a className="nav-link" href="/categories">Categories</a>
                         </li>
                         {renderLinks()}
                     </ul>

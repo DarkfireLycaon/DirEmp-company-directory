@@ -1,0 +1,207 @@
+/* ============================================================
+   DirEmp — Tema visual v2 (sin funcionalidad nueva)
+   Compatible con Bootstrap 5.3 ya presente en el proyecto.
+   Importar DESPUÉS de Bootstrap para que estos overrides ganen:
+     import 'bootstrap/dist/css/bootstrap.min.css';
+     import './diremp-theme.css';
+   No requiere Tailwind ni dependencias nuevas.
+   ============================================================ */
+
+:root{
+  --de-ink:#0f1e2e;            /* texto principal */
+  --de-ink-2:#43566b;          /* texto secundario */
+  --de-bg:#f6f8fb;             /* fondo página */
+  --de-surface:#ffffff;
+  --de-line:#e3eaf2;
+  --de-brand:#0b6e6e;          /* teal corporativo */
+  --de-brand-dark:#084f52;
+  --de-brand-soft:#e6f4f3;
+  --de-accent:#f2a81d;         /* ámbar para destacados/visitas */
+  --de-accent-soft:#fdf3e0;
+  --de-navy:#102a43;
+  --de-radius:18px;
+  --de-radius-sm:12px;
+  --de-shadow:0 10px 30px rgba(16,42,67,.08);
+  --de-shadow-lg:0 22px 48px rgba(16,42,67,.16);
+  --bs-body-font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --bs-body-color:var(--de-ink);
+  --bs-body-bg:var(--de-bg);
+  --bs-link-color:var(--de-brand);
+  --bs-link-hover-color:var(--de-brand-dark);
+  --bs-border-radius:var(--de-radius-sm);
+}
+
+body{background:var(--de-bg);color:var(--de-ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{letter-spacing:-.02em;font-weight:750;color:var(--de-navy)}
+a{text-decoration:none}
+:focus-visible{outline:3px solid rgba(11,110,110,.45);outline-offset:2px;border-radius:6px}
+::selection{background:var(--de-brand);color:#fff}
+
+/* ---------- Navbar ---------- */
+.de-navbar{
+  background:rgba(255,255,255,.88)!important;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--de-line);
+  box-shadow:0 4px 24px rgba(16,42,67,.05);
+  padding-top:.7rem;padding-bottom:.7rem;
+}
+.de-brand{display:flex;align-items:center;gap:.6rem;font-weight:850;font-size:1.35rem;color:var(--de-navy)!important;letter-spacing:-.03em}
+.de-brand-mark{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;font-size:1.05rem;
+  background:linear-gradient(135deg,var(--de-brand),var(--de-navy));
+  box-shadow:0 8px 18px rgba(11,110,110,.35);
+}
+.de-brand em{font-style:normal;color:var(--de-brand)}
+.de-navbar .nav-link{font-weight:600;color:var(--de-ink-2);border-radius:999px;padding:.45rem .95rem!important;transition:.18s}
+.de-navbar .nav-link:hover,.de-navbar .nav-link.active{color:var(--de-brand-dark);background:var(--de-brand-soft)}
+
+/* ---------- Botones (override Bootstrap) ---------- */
+.btn{font-weight:650;border-radius:999px;padding:.55rem 1.25rem;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--de-brand);border-color:var(--de-brand);box-shadow:0 8px 20px rgba(11,110,110,.28)}
+.btn-primary:hover,.btn-primary:focus{background:var(--de-brand-dark);border-color:var(--de-brand-dark)}
+.btn-outline-primary{color:var(--de-brand);border-color:var(--de-brand)}
+.btn-outline-primary:hover{background:var(--de-brand);border-color:var(--de-brand)}
+.btn-warning{background:var(--de-accent);border-color:var(--de-accent);color:#3a2703}
+.btn-light{box-shadow:var(--de-shadow)}
+
+/* ---------- Hero + buscador ---------- */
+.de-hero{
+  position:relative;overflow:hidden;color:#fff;border-radius:0 0 32px 32px;
+  background:
+    radial-gradient(720px 340px at 85% -10%,rgba(242,168,29,.35),transparent 60%),
+    radial-gradient(820px 420px at -10% 110%,rgba(20,184,166,.45),transparent 60%),
+    linear-gradient(130deg,#0a2e3f 0%,var(--de-navy) 55%,#0b5560 100%);
+  padding:4.2rem 0 4.6rem;
+}
+.de-hero h1{color:#fff;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.05;max-width:16ch}
+.de-hero h1 .de-hl{color:var(--de-accent)}
+.de-hero p.lead{color:rgba(255,255,255,.82);max-width:56ch;font-size:1.12rem}
+.de-hero-badge{
+  display:inline-flex;gap:.45rem;align-items:center;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:#ffe1a8;background:rgba(242,168,29,.14);border:1px solid rgba(242,168,29,.45);
+  padding:.35rem .8rem;border-radius:999px;margin-bottom:1.1rem;
+}
+.de-search{
+  display:flex;gap:.5rem;background:#fff;border-radius:999px;padding:.45rem;
+  box-shadow:0 24px 50px rgba(0,0,0,.28);max-width:720px;
+}
+.de-search input{flex:1;border:0;outline:0;background:transparent;padding:.55rem 1rem;font-size:1.02rem;color:var(--de-ink);min-width:0}
+.de-search input::placeholder{color:#8aa0b5}
+.de-search .btn{white-space:nowrap;padding:.65rem 1.6rem}
+.de-hero-stats{display:flex;flex-wrap:wrap;gap:2rem;margin-top:2.2rem}
+.de-hero-stats b{display:block;font-size:1.5rem;line-height:1}
+.de-hero-stats span{color:rgba(255,255,255,.72);font-size:.9rem}
+
+/* ---------- Secciones ---------- */
+.de-section{padding:3.4rem 0}
+.de-section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.6rem}
+.de-eyebrow{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--de-brand);margin-bottom:.35rem}
+.de-section-head p{color:var(--de-ink-2);margin:0;max-width:60ch}
+
+/* ---------- Chips de categoría ---------- */
+.de-chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.de-chip{
+  display:inline-flex;align-items:center;gap:.5rem;background:var(--de-surface);border:1px solid var(--de-line);
+  color:var(--de-ink);font-weight:650;padding:.55rem 1.05rem;border-radius:999px;transition:.18s;
+}
+.de-chip:hover{border-color:var(--de-brand);color:var(--de-brand-dark);transform:translateY(-2px);box-shadow:var(--de-shadow)}
+.de-chip img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+
+/* ---------- Tarjeta de empresa ---------- */
+.de-card{
+  background:var(--de-surface);border:1px solid var(--de-line);border-radius:var(--de-radius);
+  overflow:hidden;height:100%;display:flex;flex-direction:column;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.de-card:hover{transform:translateY(-6px);box-shadow:var(--de-shadow-lg);border-color:#cfe3e1}
+.de-card-media{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--de-brand-soft),#dbeafe);overflow:hidden}
+.de-card-media img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.de-card:hover .de-card-media img{transform:scale(1.06)}
+.de-card-cat{
+  position:absolute;top:.8rem;left:.8rem;background:rgba(255,255,255,.94);color:var(--de-brand-dark);
+  font-size:.76rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+  padding:.3rem .7rem;border-radius:999px;box-shadow:var(--de-shadow);
+}
+.de-card-visits{
+  position:absolute;top:.8rem;right:.8rem;background:rgba(16,42,67,.82);color:#ffe1a8;
+  font-size:.8rem;font-weight:750;padding:.3rem .7rem;border-radius:999px;backdrop-filter:blur(6px);
+}
+.de-card-body{padding:1.25rem 1.3rem 1.35rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.de-card-title{font-size:1.18rem;margin:0}
+.de-card-text{color:var(--de-ink-2);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.de-card-meta{margin-top:auto;padding-top:.8rem;border-top:1px dashed var(--de-line);display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;color:var(--de-ink-2);font-size:.92rem}
+.de-card-meta a{font-weight:650}
+
+/* Logo/inicial cuando no hay foto */
+.de-card-fallback{width:100%;height:100%;display:grid;place-items:center;font-size:3rem;font-weight:850;color:var(--de-brand);letter-spacing:-.04em}
+
+/* ---------- Estado vacío / carga ---------- */
+.de-empty{
+  text-align:center;background:var(--de-surface);border:1.5px dashed #c4d4e4;border-radius:var(--de-radius);
+  padding:3.2rem 1.5rem;color:var(--de-ink-2);
+}
+.de-empty .de-empty-icon{font-size:2.6rem;line-height:1;margin-bottom:.8rem}
+.de-empty h3{margin-bottom:.4rem}
+.de-skeleton{border-radius:var(--de-radius);min-height:280px;background:linear-gradient(100deg,#e8eef5 40%,#f7fafc 50%,#e8eef5 60%);background-size:200% 100%;animation:de-shimmer 1.4s infinite}
+@keyframes de-shimmer{to{background-position:-200% 0}}
+
+/* ---------- Formularios (login, registro, paneles) ---------- */
+.de-auth-wrap{min-height:calc(100vh - 140px);display:grid;place-items:center;padding:2.5rem 1rem}
+.de-auth-card{background:#fff;border:1px solid var(--de-line);border-radius:22px;box-shadow:var(--de-shadow-lg);padding:2.2rem;width:100%;max-width:460px}
+.form-control,.form-select{border-radius:var(--de-radius-sm);border-color:#cfdde9;padding:.65rem .95rem}
+.form-control:focus,.form-select:focus{border-color:var(--de-brand);box-shadow:0 0 0 .25rem rgba(11,110,110,.16)}
+.form-label{font-weight:650;color:var(--de-navy)}
+
+/* ---------- Paneles admin/cliente: tablas y tarjetas ---------- */
+.de-panel-card{background:#fff;border:1px solid var(--de-line);border-radius:var(--de-radius);box-shadow:var(--de-shadow);padding:1.5rem}
+.table{--bs-table-bg:transparent;vertical-align:middle}
+.table thead th{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--de-ink-2);border-bottom:2px solid var(--de-line)}
+.table tbody tr{transition:background .15s}
+.table tbody tr:hover{background:var(--de-brand-soft)}
+.badge{border-radius:999px;font-weight:700;padding:.4em .8em}
+
+/* ---------- Swiper (carrusel home) ---------- */
+.swiper{padding-bottom:2.6rem!important}
+.swiper-pagination-bullet{background:var(--de-brand)!important;opacity:.35}
+.swiper-pagination-bullet-active{opacity:1;width:26px!important;border-radius:999px!important}
+.swiper-button-next,.swiper-button-prev{
+  width:44px!important;height:44px!important;border-radius:50%;background:#fff;color:var(--de-brand)!important;
+  box-shadow:var(--de-shadow);
+}
+.swiper-button-next:after,.swiper-button-prev:after{font-size:1rem!important;font-weight:900}
+
+/* ---------- Footer ---------- */
+.de-footer{background:var(--de-navy);color:rgba(255,255,255,.78);margin-top:4rem;padding:3rem 0 2rem}
+.de-footer h5{color:#fff}
+.de-footer a{color:rgba(255,255,255,.78)}
+.de-footer a:hover{color:var(--de-accent)}
+.de-footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.4rem;font-size:.92rem}
+
+/* ---------- Responsive ---------- */
+@media (max-width:640px){
+  .de-hero{padding:2.8rem 0 3.2rem;border-radius:0 0 22px 22px}
+  .de-search{flex-direction:column;border-radius:20px}
+  .de-search .btn{width:100%}
+  .de-hero-stats{gap:1.2rem}
+  .de-section{padding:2.4rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  .de-card:hover,.de-chip:hover{transform:none}
+}
+
+/* ---------- Aplicación DirEmp: categorías, populares, modal ---------- */
+.de-category-card{display:block;height:100%;background:var(--de-surface);border:1px solid var(--de-line);border-radius:var(--de-radius);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.de-category-card:hover{transform:translateY(-5px);box-shadow:var(--de-shadow-lg)}
+.de-category-media{aspect-ratio:16/10;background:linear-gradient(135deg,var(--de-brand-soft),#dbeafe);overflow:hidden}
+.de-category-media img{width:100%;height:100%;object-fit:cover}
+.de-category-body{padding:1.1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.de-category-body h3{font-size:1.1rem;margin:0}
+.de-popular{cursor:pointer}
+.de-popular .de-card-media{aspect-ratio:16/10}
+.modal_bg{z-index:1050!important;padding:1rem}
+.modal_content{width:min(640px,100%)!important;max-height:92vh;overflow:auto;border-radius:22px!important;box-shadow:var(--de-shadow-lg)}
+.modal_content .square-container{max-width:none;background:var(--de-bg);border:1px solid var(--de-line)}
+.modal_content textarea{color:var(--de-ink)}
+.modal_content textarea::placeholder{color:#8aa0b5}
