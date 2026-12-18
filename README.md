@@ -1,3 +1,5 @@
+# Autor
+Rafael Ignacio Torretta Pinilla
 # DirEmp — Directorio de Empresas
 
 Aplicación web full stack de directorio de empresas: un visitante puede explorar
